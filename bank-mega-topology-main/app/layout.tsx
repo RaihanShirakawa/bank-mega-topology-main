@@ -1,0 +1,33 @@
+// app/layout.tsx
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import WatsonChat from "@/components/WatsonChat"; // ✅ adjust path if needed
+
+const inter = Inter({ subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Banking Topology Visualizer",
+  description: "Interactive visualization of banking system architecture and topology",
+  generator: "bank-mega-project",
+  icons: {
+    icon: "/Bank_Mega_2013.svg",
+    shortcut: "/Bank_Mega_2013.svg",
+    apple: "/Bank_Mega_2013.svg",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body className={inter.className}>
+        {children}
+        <WatsonChat /> {/* ✅ This adds chat globally */}
+      </body>
+    </html>
+  );
+}
